@@ -1,61 +1,59 @@
-//
-//  ContentView.swift
-//  maya_app
-//
-//  Created by Gavin Brooks on 2026/06/06.
-//
-
 import SwiftUI
-import SwiftData
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
+    @EnvironmentObject var session: GameSession
 
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
+        ZStack(alignment: .bottomTrailing) {
+            Group {
+                switch session.phase {
+                case .home:
+                    HomeView()
+                case .ready:
+                    ReadyView()
+                        .transition(.asymmetric(insertion: .move(edge: .bottom), removal: .opacity))
+                case .betting:
+                    BettingView()
+                        .transition(.asymmetric(insertion: .move(edge: .trailing),
+                                                removal: .move(edge: .leading)))
+                case .question:
+                    QuestionView()
+                        .transition(.asymmetric(insertion: .move(edge: .trailing),
+                                                removal: .move(edge: .leading)))
+                case .result:
+                    ResultView()
+                        .transition(.scale(scale: 0.92).combined(with: .opacity))
+                case .roundSummary:
+                    RoundSummaryView()
+                        .transition(.asymmetric(insertion: .move(edge: .bottom),
+                                                removal: .move(edge: .bottom)))
+                case .shop:
+                    ShopView()
+                        .transition(.asymmetric(insertion: .move(edge: .trailing),
+                                                removal: .move(edge: .trailing)))
+                }
+            }
+            .animation(.easeInOut(duration: 0.35), value: session.phase)
+
+            // Universal back button — bottom-right, hidden on home screen
+            if session.phase != .home {
+                Button(action: session.returnHome) {
+                    HStack(spacing: 5) {
+                        Image(systemName: "house.fill")
+                            .font(.system(size: 14, weight: .bold))
+                        Text("HOME")
+                            .font(.system(size: 13, weight: .black, design: .rounded))
                     }
+                    .foregroundStyle(.white.opacity(0.90))
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(Capsule().fill(.black.opacity(0.30)))
                 }
-                .onDelete(perform: deleteItems)
-            }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
-                }
-            }
-        } detail: {
-            Text("Select an item")
-        }
-    }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
+                .padding(.trailing, 20)
+                .padding(.bottom, 44)
+                .transition(.opacity)
+                .zIndex(1)
             }
         }
     }
-}
-
-#Preview {
-    ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
 }

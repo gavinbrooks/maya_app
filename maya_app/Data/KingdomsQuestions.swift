@@ -1,0 +1,305 @@
+import Foundation
+
+// Correct answer is always index 0; QuestionView shuffles display order at runtime
+private func card(_ question: String, correct: String,
+                  _ w1: String, _ w2: String, _ w3: String,
+                  topic: String) -> FlashCard {
+    FlashCard(id: UUID(), question: question,
+              answers: [correct, w1, w2, w3],
+              correctAnswerIndex: 0,
+              topic: topic)
+}
+
+// Kept as KingdomsQuestions so existing references compile unchanged
+enum KingdomsQuestions {
+    static let all: [FlashCard] = cells + species + evolution
+
+    // MARK: - Parts of the Cell (15)
+    static let cells: [FlashCard] = [
+        card("What is the main job of the nucleus?",
+             correct: "Controls the cell and stores its DNA",
+             "Releases energy from glucose food",
+             "Makes proteins needed by the cell",
+             "Lets things in and out of the cell",
+             topic: "Parts of the Cell"),
+
+        card("What is the main job of the cell membrane?",
+             correct: "Controls what enters and leaves the cell",
+             "Stores all of the cell's DNA inside it",
+             "Releases energy from glucose for use",
+             "Makes the proteins that the cell needs",
+             topic: "Parts of the Cell"),
+
+        card("What is the main job of the mitochondria?",
+             correct: "It is the main site for respiration in cells",
+             "It controls all of the cell's daily activities",
+             "It makes proteins for use throughout the cell",
+             "It holds the cell's spare food and water store",
+             topic: "Parts of the Cell"),
+
+        card("What is the cytoplasm?",
+             correct: "The jelly where most chemical reactions happen",
+             "The outer layer that holds the cell together",
+             "The tough wall that gives the cell its shape",
+             "The green disc that absorbs light for food",
+             topic: "Parts of the Cell"),
+
+        card("What is the main job of the ribosomes?",
+             correct: "They make proteins for use in the cell",
+             "They store the cell's DNA safely inside",
+             "They release energy from food very fast",
+             "They control all of the chemical reactions",
+             topic: "Parts of the Cell"),
+
+        card("What is the main job of the chloroplast?",
+             correct: "It carries out photosynthesis using light",
+             "It makes proteins from amino acid pieces",
+             "It controls what goes in and out of the cell",
+             "It breaks down old, worn-out cell pieces",
+             topic: "Parts of the Cell"),
+
+        card("What is the main job of the vacuole in a plant cell?",
+             correct: "It stores water and helps keep the cell firm",
+             "It releases energy from glucose quickly",
+             "It makes the proteins needed by the cell",
+             "It absorbs sunlight to make plant food",
+             topic: "Parts of the Cell"),
+
+        card("What is the main job of the cell wall in plant cells?",
+             correct: "It gives the cell a strong, rigid shape",
+             "It releases energy from sugary foods",
+             "It stores all of the cell's DNA inside",
+             "It controls what enters and leaves the cell",
+             topic: "Parts of the Cell"),
+
+        card("What does the rough endoplasmic reticulum (rough ER) mainly do?",
+             correct: "It helps make and transport proteins in the cell",
+             "It is the main site of respiration in the cell",
+             "It controls what enters and leaves the cell",
+             "It absorbs sunlight to make food for the plant",
+             topic: "Parts of the Cell"),
+
+        card("Which THREE organelles are found in plant cells but NOT in typical animal cells?",
+             correct: "Chloroplast, cell wall, and a large vacuole",
+             "Nucleus, ribosome, and the cell membrane",
+             "Mitochondria, ribosome, and the cytoplasm",
+             "Cell membrane, cytoplasm, and the ribosome",
+             topic: "Parts of the Cell"),
+
+        card("Which of these organelles are found in BOTH plant AND animal cells?",
+             correct: "Nucleus, mitochondria, ribosomes, cytoplasm",
+             "Chloroplast, cell wall, and a large vacuole",
+             "Cell wall, chloroplast, and the ribosomes",
+             "Only the nucleus and the cell membrane",
+             topic: "Parts of the Cell"),
+
+        card("In which organelle is glucose broken down to release energy for the cell?",
+             correct: "In the mitochondria",
+             "In the cell membrane",
+             "In the cell's cytoplasm",
+             "In the small ribosome",
+             topic: "Parts of the Cell"),
+
+        card("Which organelle contains the cell's genetic information (its DNA)?",
+             correct: "The nucleus",
+             "The ribosome",
+             "The cell wall",
+             "The vacuole",
+             topic: "Parts of the Cell"),
+
+        card("Which of these statements about the cell is the MOST accurate?",
+             correct: "The cell is the smallest functional unit of life",
+             "The cell is much bigger than a whole organ",
+             "The cell never contains any DNA at all",
+             "The cell can only be found in green plants",
+             topic: "Parts of the Cell"),
+
+        card("In the levels of organisation, what is found JUST BELOW a cell?",
+             correct: "An organelle, like the nucleus",
+             "A tissue, like muscle tissue",
+             "An organ, like the heart",
+             "An organ system, like the gut",
+             topic: "Parts of the Cell"),
+    ]
+
+    // MARK: - Species & Classification (15)
+    static let species: [FlashCard] = [
+        card("What is the correct order of Linnaeus's 7 levels, from LARGEST group to smallest?",
+             correct: "Kingdom, Phylum, Class, Order, Family, Genus, Species",
+             "Species, Genus, Family, Order, Class, Phylum, Kingdom",
+             "Kingdom, Class, Phylum, Order, Genus, Family, Species",
+             "Genus, Species, Family, Kingdom, Class, Order, Phylum",
+             topic: "Species & Classification"),
+
+        card("What is the BEST definition of a species?",
+             correct: "A group that can interbreed to produce fertile young",
+             "Any animals that simply look fairly similar",
+             "All the organisms that live in the same area",
+             "Organisms that have the same exact colour and size",
+             topic: "Species & Classification"),
+
+        card("A liger is the offspring of a male lion and a female tiger. A liger is usually...",
+             correct: "Sterile, so it cannot produce fertile offspring",
+             "Able to produce many fertile offspring easily",
+             "A completely new species, separate from both",
+             "Only able to live for a few days at most",
+             topic: "Species & Classification"),
+
+        card("A mule is the offspring of a male donkey and a female horse. Mules are usually...",
+             correct: "Sterile — they can't reproduce fertile young",
+             "Able to reproduce, just like horses can",
+             "Actually a brand new species of horse",
+             "Extinct and only known from old fossils",
+             topic: "Species & Classification"),
+
+        card("A binomial name is made up of two parts. Which two?",
+             correct: "The genus and the species",
+             "The kingdom and the phylum",
+             "The family and the order",
+             "The class and the genus",
+             topic: "Species & Classification"),
+
+        card("Who created the classification system most biologists still use today?",
+             correct: "Carl Linnaeus, a Swedish biologist",
+             "Charles Darwin, a British scientist",
+             "Gregor Mendel, a careful monk",
+             "Carl Woese, a US microbiologist",
+             topic: "Species & Classification"),
+
+        card("What is the binomial (scientific) name for modern humans?",
+             correct: "Homo sapiens",
+             "Felis catus",
+             "Bison bison",
+             "Canis lupus",
+             topic: "Species & Classification"),
+
+        card("What is the binomial name for the household cat?",
+             correct: "Felis catus",
+             "Homo sapiens",
+             "Canis catus",
+             "Ursus catus",
+             topic: "Species & Classification"),
+
+        card("What is the binomial (scientific) name for the American bison?",
+             correct: "Bison bison",
+             "Bison americanus",
+             "Bovis montanus",
+             "Buffalo gigantum",
+             topic: "Species & Classification"),
+
+        card("A mushroom is a typical example of which kingdom?",
+             correct: "The kingdom Fungi",
+             "The kingdom Plants",
+             "The kingdom Protists",
+             "The kingdom Animals",
+             topic: "Species & Classification"),
+
+        card("Which of these is a key feature of all plants?",
+             correct: "They make their own food using photosynthesis",
+             "They eat other animals to get their food",
+             "They feed on dead and decaying material",
+             "They cannot make food and have no cells",
+             topic: "Species & Classification"),
+
+        card("What are the THREE domains of life (the level above kingdom)?",
+             correct: "Archaea, Bacteria, and Eukarya",
+             "Plants, Animals, and Fungi",
+             "Protists, Fungi, and Bacteria",
+             "Eukarya, Plants, and Bacteria",
+             topic: "Species & Classification"),
+
+        card("Which domain mostly contains single-celled organisms that live in extreme places like hot springs?",
+             correct: "Archaea, which often live in extremes",
+             "Bacteria, the most common life on Earth",
+             "Eukarya, which includes all the plants",
+             "Protists, like the green and red algae",
+             topic: "Species & Classification"),
+
+        card("Red algae belong to which kingdom?",
+             correct: "The kingdom Protists",
+             "The kingdom Plants",
+             "The kingdom Fungi",
+             "The kingdom Animals",
+             topic: "Species & Classification"),
+
+        card("What is the correct order of the levels of organisation, from SMALLEST to LARGEST?",
+             correct: "Organelle, cell, tissue, organ, organ system, organism",
+             "Cell, organelle, organ, tissue, organ system, organism",
+             "Organism, organ, tissue, cell, organelle, organ system",
+             "Tissue, cell, organelle, organ, organism, organ system",
+             topic: "Species & Classification"),
+    ]
+
+    // MARK: - Evolution (10)
+    static let evolution: [FlashCard] = [
+        card("Is natural selection the ONLY way that organisms evolve?",
+             correct: "No — other things, like mutation, also drive evolution",
+             "Yes — it is the one and only way that species change",
+             "No — evolution doesn't really happen at all in life",
+             "Yes — but only in plants, never in any animals",
+             topic: "Evolution"),
+
+        card("'Evolution's goal is to create a perfect organism.' Is this true?",
+             correct: "No — evolution doesn't have any goal at all",
+             "Yes — it always aims to make things perfect",
+             "Yes — but only after many millions of years",
+             "No — evolution stops once organisms get strong",
+             topic: "Evolution"),
+
+        card("Why haven't humans evolved to be immune to cancer?",
+             correct: "Cancer often hits after reproductive years, so selection is weak",
+             "Cancer is so new that evolution has not caught up yet",
+             "Humans simply don't evolve any more, like all other animals",
+             "Cancer is actually a helpful trait for survival in the wild",
+             topic: "Evolution"),
+
+        card("Traits that only affect people AFTER their reproductive years feel weak selection pressure. This is called...",
+             correct: "The selection shadow (or shadow selection)",
+             "Random genetic drift in older adults",
+             "The founder effect of small new groups",
+             "Reverse evolutionary pressure on a trait",
+             topic: "Evolution"),
+
+        card("What is a selection pressure?",
+             correct: "Something in the environment that makes survival harder",
+             "The pressure inside the cells of a healthy adult animal",
+             "A type of unhelpful gene that all species share equally",
+             "The total weight of an animal pushing on the ground",
+             topic: "Evolution"),
+
+        card("Which of these is an example of a selection pressure?",
+             correct: "A cold winter that kills animals without good fur",
+             "A child learning a new language at their school",
+             "A dog being given a name by its caring owner",
+             "A plant being watered by a careful gardener",
+             topic: "Evolution"),
+
+        card("What is a gene?",
+             correct: "A segment of DNA with the instructions to make a protein",
+             "A type of cell that is found floating in the blood",
+             "A small part inside the nucleus that releases energy",
+             "A waste product made by a healthy living plant cell",
+             topic: "Evolution"),
+
+        card("Inside the cell, where are the instructions from a gene used to actually build a protein?",
+             correct: "At the ribosome, in the cytoplasm",
+             "At the cell wall on the outside",
+             "At the chloroplast, in green cells",
+             "At the vacuole, filled with water",
+             topic: "Evolution"),
+
+        card("A trait like eye colour or height is shaped by...",
+             correct: "Both an organism's genes AND its environment",
+             "Only the genes that an organism inherits",
+             "Only the place where an organism grows up",
+             "Only the food that the organism eats daily",
+             topic: "Evolution"),
+
+        card("Will unhelpful (maladaptive) alleles ALWAYS completely disappear from a population over time?",
+             correct: "No — they can stick around if they don't hurt survival much",
+             "Yes — natural selection removes them quickly every single time",
+             "Yes — but only in plants, never in any kind of animal at all",
+             "No — because evolution simply cannot remove any alleles at all",
+             topic: "Evolution"),
+    ]
+}
